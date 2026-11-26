@@ -49,9 +49,10 @@ remote evidence (survives machine changes) over local state:
   to run the review now on the merged diff — late review beats no review.
 - **Release**: `gh release list` tag matching the change; artifact exists (Docker Hub
   manifest / GitHub Packages version).
-- **Local run**: verifiable — start the service with the `local` profile
-  (`mvn spring-boot:run -Dspring-boot.run.profiles=local` or the repo's documented
-  command) and confirm it boots without errors; stop it afterwards.
+- **Local run**: met by a clean start of the pod (owner, 2026-10-26) — the rollout, 0
+  restarts and the "Started …" line of the Deployment check below are the evidence; say in
+  the report that the item rests on the pod start. Do not start the service locally for the
+  gate: the local profile talks to the production database and devices.
 - **Deployment**: verifiable — the workspace machine has `kubectl` pointed at the cluster
   (its current context - do not assume a name: on the owner's machine it is `home`) and the
   `smart-home` namespace; pods carry the label `name=<repo>`. Run

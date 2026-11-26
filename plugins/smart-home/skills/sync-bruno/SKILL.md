@@ -94,6 +94,6 @@ proposal did not cover (e.g. a `seq` clash), stop and show the extra change firs
 
 ## When this runs as part of other work
 
-After a service task changes an API (new endpoint, changed path or body), offer this sync
-at the end of the task — it is how the collection stays current. The approval rule still
-applies: propose, wait, write.
+After a service task changes an API (new endpoint, changed path or body), this sync is part
+of the task: show the proposal before the task's quality gate, without being asked — it is
+how the collection stays current. The approval rule still applies: propose, wait, write.
