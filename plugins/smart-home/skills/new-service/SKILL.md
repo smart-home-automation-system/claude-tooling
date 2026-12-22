@@ -91,7 +91,10 @@ that nothing of the part was left behind.
 
 - An own database on the managed cluster (`home-automation-<domain>`), created in the task
   that scaffolds the service; the manifest in `deployment-tools` carries the `env` block with
-  the `database-*` properties and the Flyway URL, like the reference.
+  the `database-*` properties and the Flyway URL, like the reference, and in the pod template
+  the `securityContext.sysctls` block of the reference (`net.ipv4.tcp_keepalive_time` 60,
+  `tcp_keepalive_intvl` 10, `tcp_keepalive_probes` 3 - a pooled connection left dead by a WAN
+  failover is dropped after about 90 s, HAS-621); a service without a database leaves it out.
 - `database.pool.max-size` is **not copied**: it is the share of the service in the 22
   backend connections of the managed database, and the split is in the Conventions of
   `organization.md`. Propose a share (2 unless the service needs more), re-do the rollout sum
